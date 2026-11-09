@@ -40,7 +40,18 @@ namespace Blogers.UI.ViewModels
                 return;
             }
 
-            await _mediator.Send(new AddStoryRequest(Description, LikesCount ?? 0, ViewsCount ?? 0, BlogerId));
+            if (BlogerId <= 0)
+            {
+                await Shell.Current.DisplayAlertAsync("Ошибка", "Ошибка: не передан ID блогера", "OK");
+                return;
+            }
+
+            await _mediator.Send(new AddStoryRequest(
+                Description,
+                LikesCount ?? 0,
+                ViewsCount ?? 0,
+                BlogerId 
+            ));
 
             await Shell.Current.GoToAsync("..");
         }

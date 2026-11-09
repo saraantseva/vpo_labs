@@ -1,7 +1,7 @@
 # Журнал дефектов
 
 Дефекты, выявленные при верификации требований
-(см. [`docs/requirements.md`](docs/requirements.md), раздел 6.4).
+(см. [`/requirements.md`](docs/requirements.md), раздел 6.4).
 
 ## Формат записи
 | Поле | Описание |

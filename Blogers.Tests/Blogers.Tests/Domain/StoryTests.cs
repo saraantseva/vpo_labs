@@ -8,7 +8,6 @@ namespace Blogers.Tests.Domain;
 
 public class StoryTests
 {
-    // ---------- Конструктор ----------
 
     [Fact]
     public void Constructor_ValidData_CreatesStory()

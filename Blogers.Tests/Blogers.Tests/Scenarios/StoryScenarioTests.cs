@@ -10,10 +10,7 @@ using Xunit;
 
 namespace Blogers.Tests.Scenarios;
 
-/// <summary>
-/// Сценарные тесты: полный жизненный цикл Story.
-/// Соответствуют FR-17…FR-21 из спецификации требований.
-/// </summary>
+// сценарные тесты
 public class StoryScenarioTests : IDisposable
 {
     private readonly SqliteConnection _connection;
@@ -59,7 +56,7 @@ public class StoryScenarioTests : IDisposable
         var afterPublish = await _uow.StoryRepository.GetByIdAsync(story.Id);
         afterPublish!.Status.Should().Be(StoryStatus.Published);
 
-        // Act 2: архивация
+        // Act 2
         afterPublish.Archive();
         await _uow.StoryRepository.UpdateAsync(afterPublish);
         await _uow.SaveAllAsync();
@@ -69,7 +66,7 @@ public class StoryScenarioTests : IDisposable
         var afterArchive = await _uow.StoryRepository.GetByIdAsync(story.Id);
         afterArchive!.Status.Should().Be(StoryStatus.Archived);
 
-        // Act 3: разархивация
+        // Act 3
         afterArchive.Unarchive();
         await _uow.StoryRepository.UpdateAsync(afterArchive);
         await _uow.SaveAllAsync();
@@ -97,7 +94,7 @@ public class StoryScenarioTests : IDisposable
     [Fact]
     public async Task Scenario_FullBlogerAndStoryLifecycle()
     {
-        // Arrange — создаём блогера и историю
+        // Arrange 
         var bloger = new Bloger(new Person("Stas", new DateTime(2000, 1, 1)), "stas", 100);
         await _uow.BlogerRepository.AddAsync(bloger);
         await _uow.SaveAllAsync();
@@ -106,18 +103,18 @@ public class StoryScenarioTests : IDisposable
         await _uow.StoryRepository.AddAsync(story);
         await _uow.SaveAllAsync();
 
-        // Act — публикуем
+        // Act 
         story.Publish();
         await _uow.StoryRepository.UpdateAsync(story);
         await _uow.SaveAllAsync();
 
-        // Assert — история сохранена и связана с блогером
+        // Assert 
         _context.ChangeTracker.Clear();
         var fromDb = await _uow.StoryRepository.GetByIdAsync(story.Id);
         fromDb!.Status.Should().Be(StoryStatus.Published);
         fromDb.BlogerId.Should().Be(bloger.Id);
 
-        // Act — удаляем историю
+        // Act 
         await _uow.StoryRepository.DeleteAsync(fromDb);
         await _uow.SaveAllAsync();
 
@@ -135,7 +132,7 @@ public class StoryScenarioTests : IDisposable
         await _uow.BlogerRepository.AddAsync(bloger);
         await _uow.SaveAllAsync();
 
-        // Act — пересоздаём контекст поверх той же in-memory БД
+        // Act 
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseSqlite(_connection)
             .Options;

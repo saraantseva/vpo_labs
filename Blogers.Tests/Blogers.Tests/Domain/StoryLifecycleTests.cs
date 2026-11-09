@@ -5,10 +5,6 @@ using Xunit;
 
 namespace Blogers.Tests.Domain;
 
-/// <summary>
-/// Тесты переходов состояний Story (Draft → Published → Archived).
-/// Соответствуют требованиям FR-17…FR-21.
-/// </summary>
 public class StoryLifecycleTests
 {
     [Fact]

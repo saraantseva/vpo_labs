@@ -61,10 +61,12 @@ namespace Blogers.UI.ViewModels
                 await Shell.Current.DisplayAlertAsync("Ошибка", "Сначала выберите блогера", "OK");
                 return;
             }
+
             var parameters = new Dictionary<string, object>
             {
-                {"BlogerId", SelectedBloger.Id },
+                { "BlogerId", SelectedBloger.Id }
             };
+
             await Shell.Current.GoToAsync(nameof(CreateStoryPage), parameters);
         }
 

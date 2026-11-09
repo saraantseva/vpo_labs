@@ -12,10 +12,6 @@ using Xunit;
 
 namespace Blogers.Tests.Integration;
 
-/// <summary>
-/// Интеграционные тесты репозиториев на реальном SQLite in-memory.
-/// Каждый тест использует свою БД — тесты независимы.
-/// </summary>
 public class RepositoryTests : IDisposable
 {
     private readonly SqliteConnection _connection;
@@ -43,7 +39,6 @@ public class RepositoryTests : IDisposable
         _connection.Dispose();
     }
 
-    // ---------- BlogerRepository ----------
 
     [Fact]
     public async Task BlogerRepository_AddThenGetById_ReturnsEntity()
@@ -148,8 +143,6 @@ public class RepositoryTests : IDisposable
         fromDb!.PersonalData.Should().NotBeNull();
         fromDb.PersonalData.Name.Should().Be("Test Name");
     }
-
-    // ---------- StoryRepository ----------
 
     [Fact]
     public async Task StoryRepository_AddThenGetById_ReturnsEntity()

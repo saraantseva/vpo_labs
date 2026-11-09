@@ -3,9 +3,6 @@ using Blogers.Domain.Entities;
 
 namespace Blogers.Tests.TestHelpers;
 
-/// <summary>
-/// Фабрика тестовых данных. Единая точка создания сущностей для тестов.
-/// </summary>
 public static class TestDataFactory
 {
     public static Person CreatePerson(string name = "Test Name")
