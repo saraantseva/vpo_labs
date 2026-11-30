@@ -10,7 +10,10 @@
     <PackageReference Include="Abp" Version="10.4.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.8" />
   </ItemGroup>
-
+  <ItemGroup>
+	<PackageReference Include="SonarAnalyzer.CSharp" Version="10.0.0.*" PrivateAssets="all" />
+	<PackageReference Include="StyleCop.Analyzers" Version="1.2.0-*" PrivateAssets="all" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Blogers.Domain\Blogers.Domain.csproj" />
   </ItemGroup>

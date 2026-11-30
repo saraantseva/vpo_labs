@@ -1,28 +1,27 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Blogers.Persistense.Data;
+﻿using Blogers.Persistense.Data;
 using Blogers.Persistense.Repository;
-using System.Diagnostics.CodeAnalysis;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace Blogers.Persistense
+namespace Blogers.Persistense;
+
+public static class DependencyInjection
 {
-    [ExcludeFromCodeCoverage]
-    public static class DependencyInjection
+    public static IServiceCollection AddPersistence(this IServiceCollection services)
     {
-        public static IServiceCollection AddPersistence(this IServiceCollection services)
-        {
-            services.AddSingleton<IUnitOfWork, EfUnitOfWork>();
-            return services;
-        }
-
-        public static IServiceCollection AddPersistence(
-            this IServiceCollection services,
-            DbContextOptions options)
-        {
-            services.AddPersistence().AddSingleton<AppDbContext>(
-                    new AppDbContext((DbContextOptions<AppDbContext>)options));
-            return services;
-        }
+        services.AddScoped<IUnitOfWork, EfUnitOfWork>();
+        return services;
     }
 
+    public static IServiceCollection AddPersistence(
+        this IServiceCollection services,
+        DbContextOptions options)
+    {
+        services.AddPersistence();
+
+        services.AddScoped<AppDbContext>(provider =>
+            new AppDbContext((DbContextOptions<AppDbContext>)options));
+
+        return services;
+    }
 }

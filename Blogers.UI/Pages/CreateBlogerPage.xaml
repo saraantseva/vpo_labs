@@ -7,28 +7,32 @@
              Title="Новый блогер">
 
     <VerticalStackLayout Padding="20" Spacing="15">
-
         <Entry Placeholder="Имя" 
+               AutomationId="NameEntry"
                Text="{Binding Name}" />
 
         <DatePicker Date="{Binding DateOfBirth}" 
+                    AutomationId="DatePicker"
                     MaximumDate="{Binding CurrentDate}"/>
 
         <Entry Placeholder="Никнейм" 
+               AutomationId="NicknameEntry"
                Text="{Binding Nickname}" />
 
         <Entry Placeholder="Количество подписчиков" 
+               AutomationId="FollowersEntry"
                Text="{Binding FollowersNumber}" 
                Keyboard="Numeric" />
 
         <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
             <Button Text="Сохранить" 
+                    AutomationId="SaveBlogerBtn"
                     Command="{Binding SaveCommand}" 
                     BackgroundColor="CornflowerBlue"/>
             <Button Text="Отмена" 
+                    AutomationId="CancelBlogerBtn"
                     Command="{Binding CancelCommand}" 
                     BackgroundColor="Gray"/>
         </HorizontalStackLayout>
-
     </VerticalStackLayout>
 </ContentPage>

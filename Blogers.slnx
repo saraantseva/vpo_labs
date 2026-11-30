@@ -1,7 +1,10 @@
 <Solution>
-  <Project Path="Blogers.Application/Blogers.Application.csproj" />
-  <Project Path="Blogers.Domain/Blogers.Domain.csproj" />
-  <Project Path="Blogers.Persistense/Blogers.Persistense.csproj" />
-  <Project Path="Blogers.Tests/Blogers.Tests/Blogers.Tests.csproj" Id="341fb782-abd5-44e4-8b95-835acb60e0fc" />
-  <Project Path="Blogers.UI/Blogers.UI.csproj" />
+  <Project Path="Blogers.LoadTests/Blogers.LoadTests.csproj" Id="e35d30ca-b614-4352-bccd-7163f2978c30" />
+  <Project Path="D:/bsuir/blogers/Blogers.API/Blogers.API.csproj" Id="fe46bfeb-2158-4c17-9aa6-fbddfafd8e3a" />
+  <Project Path="D:/bsuir/blogers/Blogers.Application/Blogers.Application.csproj" />
+  <Project Path="D:/bsuir/blogers/Blogers.AutomationTests/Blogers.AutomationTests.csproj" Id="ffbdb02c-90ca-4d90-bb90-e0c768e5846b" />
+  <Project Path="D:/bsuir/blogers/Blogers.Domain/Blogers.Domain.csproj" />
+  <Project Path="D:/bsuir/blogers/Blogers.Persistense/Blogers.Persistense.csproj" />
+  <Project Path="D:/bsuir/blogers/Blogers.Tests/Blogers.Tests/Blogers.Tests.csproj" Id="341fb782-abd5-44e4-8b95-835acb60e0fc" />
+  <Project Path="D:/bsuir/blogers/Blogers.UI/Blogers.UI.csproj" />
 </Solution>

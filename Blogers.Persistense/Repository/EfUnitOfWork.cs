@@ -9,31 +9,32 @@ namespace Blogers.Persistense.Repository
 {
     public class EfUnitOfWork : IUnitOfWork
     {
-        private readonly AppDbContext _context;
-        private readonly Lazy<IRepository<Bloger>> _blogerRepository;
-        private readonly Lazy<IRepository<Story>> _storyRepository;
+        private readonly AppDbContext context;
+        private readonly Lazy<IRepository<Bloger>> blogerRepository;
+        private readonly Lazy<IRepository<Story>> storyRepository;
 
         public EfUnitOfWork(AppDbContext context)
         {
-            _context = context;
-            _blogerRepository = new Lazy<IRepository<Bloger>>(() =>
+            this.context = context;
+            blogerRepository = new Lazy<IRepository<Bloger>>(() =>
                 new EfRepository<Bloger>(context));
-            _storyRepository = new Lazy<IRepository<Story>>(() =>
+            storyRepository = new Lazy<IRepository<Story>>(() =>
                 new EfRepository<Story>(context));
         }
+
         public IRepository<Bloger> BlogerRepository
-            => _blogerRepository.Value;
+            => blogerRepository.Value;
+
         public IRepository<Story> StoryRepository
-            => _storyRepository.Value;
+            => storyRepository.Value;
 
         public async Task SaveAllAsync() =>
-         await _context.SaveChangesAsync();
+         await context.SaveChangesAsync();
 
         public async Task CreateDataBaseAsync() =>
-         await _context.Database.EnsureCreatedAsync();
+         await context.Database.EnsureCreatedAsync();
+
         public async Task DeleteDataBaseAsync() =>
-         await _context.Database.EnsureDeletedAsync();
-
+         await context.Database.EnsureDeletedAsync();
     }
-
 }

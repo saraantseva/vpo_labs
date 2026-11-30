@@ -7,6 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+	<PackageReference Include="SonarAnalyzer.CSharp" Version="10.0.0.*" PrivateAssets="all" />
+	<PackageReference Include="StyleCop.Analyzers" Version="1.2.0-*" PrivateAssets="all" />
+  </ItemGroup>
+	
+  <ItemGroup>
     <ProjectReference Include="..\Blogers.Domain\Blogers.Domain.csproj" />
   </ItemGroup>
   <ItemGroup>

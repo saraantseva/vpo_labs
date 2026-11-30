@@ -6,31 +6,29 @@ namespace Blogers.Persistense.Repository
     [ExcludeFromCodeCoverage]
     public class FakeBlogerRepository : IRepository<Bloger>
     {
-        private readonly List<Bloger> _blogers;
+        private readonly List<Bloger> blogers;
 
         public FakeBlogerRepository()
         {
-            _blogers = new List<Bloger>();
+            blogers = new List<Bloger>();
 
-            var p1 = new Person("Stas", DateTime.Parse("28-08-2006"));
-            var b1 = new Bloger (p1, "Stasnames", 31);
+            var p1 = new Person("Stas", DateOfBirth: DateTime.Parse("28-08-2006"));
+            var b1 = new Bloger(p1, "Stasnames", 31);
             b1.Id = 1;
 
-
-            var p2 = new Person("Albina", DateTime.Parse("04-04-2004"));
+            var p2 = new Person("Albina", DateOfBirth: DateTime.Parse("04-04-2004"));
             var b2 = new Bloger(p2, "porphyriacus", 1000000);
             b2.Id = 2;
 
-            _blogers.Add(b1);
-            _blogers.Add(b2);
+            blogers.Add(b1);
+            blogers.Add(b2);
         }
 
         public async Task<IReadOnlyList<Bloger>> ListAllAsync(CancellationToken cancellationToken = default)
         {
-            return await Task.Run(() => _blogers, cancellationToken);
+            return await Task.Run(() => blogers, cancellationToken);
         }
 
- 
         public Task<Bloger?> GetByIdAsync(int id, CancellationToken cancellationToken = default, params Expression<Func<Bloger, object>>[]? includesProperties)
             => throw new NotImplementedException();
 

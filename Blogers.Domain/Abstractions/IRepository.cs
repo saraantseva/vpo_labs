@@ -6,25 +6,14 @@ using System.Text;
 
 namespace Blogers.Domain.Abstractions
 {
-    public interface IRepository<T> where T : Entity
+    public interface IRepository<T>
+        where T : Entity
     {
+        Task<T?> GetByIdAsync(
+            int id,
+            CancellationToken cancellationToken = default,
+            params Expression<Func<T, object>>[]? includesProperties);
 
-        /// <summary>
-        /// Поиск сущности по Id
-        /// </summary>
-        /// <param name="id">Id сущности</param>
-        /// <param name="cancellationToken"></param>
-        /// <param name="includesProperties">Делегаты для подключения навигационных свойств</param>
-        /// <returns></returns>
-        Task<T> GetByIdAsync(int id,
-         CancellationToken cancellationToken = default,
-         params Expression<Func<T, object>>[]? includesProperties);
-
-        /// <summary>
-        /// Получение всего списка сущностей
-        /// </summary>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
         Task<IReadOnlyList<T>> ListAllAsync(
             CancellationToken cancellationToken = default);
 
@@ -40,14 +29,9 @@ namespace Blogers.Domain.Abstractions
          CancellationToken cancellationToken = default,
          params Expression<Func<T, object>>[]? includesProperties);
 
-        /// </summary>
-        /// Добавление новой сущности
-        /// </summary>
-        /// <param name="entity"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        Task AddAsync(T entity,
-         CancellationToken cancellationToken = default);
+        Task AddAsync(
+            T entity,
+            CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Изменение сущности
@@ -55,29 +39,16 @@ namespace Blogers.Domain.Abstractions
         /// <param name="entity">Сущность с измененным содержимым</param>
         /// <param name="cancellationToken"></param>
         /// <returns></returns>
-        Task UpdateAsync(T entity,
-         CancellationToken cancellationToken = default);
+        Task UpdateAsync(
+            T entity,
+            CancellationToken cancellationToken = default);
 
-        // <summary>
-        /// Удаление сущности
-        /// </summary>
-        /// <param name="entity">Сущность, которую следует удалить</param>
-         /// <param name="cancellationToken"></param>
-         /// <returns></returns>
-        Task DeleteAsync(T entity,
-         CancellationToken cancellationToken = default);
+        Task DeleteAsync(
+            T entity,
+            CancellationToken cancellationToken = default);
 
-        /// <summary>
-        /// Поиск первой сущности, удовлетворяющей условию отбора.
-        /// Если сущность не найдена, будет возвращено значение по умолчанию
-        /// </summary>
-        /// <param name="filter">Делегат-условие отбора</param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
-        Task<T> FirstOrDefaultAsync(
+        Task<T?> FirstOrDefaultAsync(
          Expression<Func<T, bool>> filter,
          CancellationToken cancellationToken = default);
-
     }
-
 }
