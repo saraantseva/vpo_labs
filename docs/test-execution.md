@@ -16,7 +16,7 @@
 | TC-12 | Отрицательные просмотры | **FAILED** | Приложение вылетело (Exception) | ![TC-12](screenshots/tc-12.png) |
 | TC-13 | Истории конкретного блогера| **PASSED** | Списки не смешиваются | ![TC-13](screenshots/tc-13.png) |
 | TC-14 | Редактирование истории | **PASSED** | Текст обновлен | ![TC-14](screenshots/tc-14.png) |
-| TC-15 | Удаление истории | **PASSED** | История исчезла | ![TC-15](screenshots/tc-15.png) |
+| TC-15 | Удаление истории | **PASSED** | История исчезла | ![TC-15](screenshots/tc-15.png) ![TC-15-1](screenshots/tc-15-1.png)|
 | TC-16 | Привязка фото | **PASSED** | Фото отображается | ![TC-16](screenshots/tc-16.png) |
 | TC-17 | Сохранение фото на диск | **PASSED** | Файл создан в AppData | ![TC-17](screenshots/tc-17.png) |
 | TC-18 | Удаление фото | **PASSED** | Файл удален | ![TC-18](screenshots/tc-18.png) |

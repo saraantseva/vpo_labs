@@ -15,7 +15,6 @@ namespace Blogers.UI.ValueConverters
                 var imagesFolder = Path.Combine(FileSystem.AppDataDirectory, "Images");
                 var filePath = Path.Combine(imagesFolder, $"{id}.jpg");
 
-
                 if (File.Exists(filePath))
                 {
                     return ImageSource.FromFile(filePath);
