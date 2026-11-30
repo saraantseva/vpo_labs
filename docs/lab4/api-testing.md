@@ -18,7 +18,6 @@
 ### GET запрос (успешный)
 ![API GET 200](screenshots/api_get_200.png)
 
-№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№
 ### API-02: GET запрос по ID (успешный, 200 OK)
 ![API GET ID 200](screenshots/api_get_id_200.png)
 
@@ -28,8 +27,6 @@
 ### POST запрос (успешный)
 ![API POST 200](screenshots/api_post_200.png)
 
-
-№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№№
 ### API-05: POST запрос (ошибка валидации, 400 Bad Request)
 *Тело запроса: пустой nickname `"nickname": ""`*
 ![API POST 400](screenshots/api_post_400.png)
