@@ -26,7 +26,6 @@ CoverageReport/
 *.tmp
 *.nupkg
 *.snupkg
-**/*.png
 **/*.jpg
 **/*.jpeg
 
